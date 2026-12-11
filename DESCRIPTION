@@ -1,5 +1,5 @@
 Package: finalproject
-Title: project code and narrative
+Title: Missing Data in Health Surveys and Outbreak Reports
 Version: 0.0.3
 Authors@R:
     person(given = "Wenyao",
@@ -7,10 +7,20 @@ Authors@R:
            role = c("aut", "cre"),
            email = "wenyao_yu@hsph.harvard.edu",
            comment = c(ORCID = "0009-0001-8970-3997"))
-Description: provide text on what your project emphasizes and 
-	accomplishes in three or more complete sentences.
+Description: Provides reproducible analyses of missing data in the National
+    Health and Nutrition Examination Survey and in reports of waterborne
+    outbreaks. Compares complete-case analysis, multiple imputation, and
+    sensitivity analyses. Documents the data sources and limitations.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests:
+    ggplot2,
+    knitr,
+    mice,
+    NHANES,
+    pkgdown,
+    quarto,
+    rmarkdown,
+    survey
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8

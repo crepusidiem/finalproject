@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>project code and narrative • finalproject</title>
+<title>Missing Data in Health Surveys and Outbreak Reports • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="project code and narrative">
-<meta name="description" content="provide text on what your project emphasizes and accomplishes in three or more complete sentences.">
-<meta property="og:description" content="provide text on what your project emphasizes and accomplishes in three or more complete sentences.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Missing Data in Health Surveys and Outbreak Reports">
+<meta name="description" content="Provides reproducible analyses of missing data in the National Health and Nutrition Examination Survey and in reports of waterborne outbreaks. Compares complete-case analysis, multiple imputation, and sensitivity analyses. Documents the data sources and limitations.">
+<meta property="og:description" content="Provides reproducible analyses of missing data in the National Health and Nutrition Examination Survey and in reports of waterborne outbreaks. Compares complete-case analysis, multiple imputation, and sensitivity analyses. Documents the data sources and limitations.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,8 +35,13 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Project</h6></li>
+    <li><a class="dropdown-item" href="articles/proposal.html">Project proposal: Missing data in public health</a></li>
+    <li><a class="dropdown-item" href="articles/nhanes-missingness.html">NHANES Option 3: Missing income and systolic blood pressure</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne-outbreaks.html">CDC waterborne outbreaks: Incomplete hospitalization reporting</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="articles/index.html">More articles...</a></li>
   </ul>
 </li>
       </ul>
@@ -55,10 +60,24 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>Instructions and template for projects for 2026 HSPH BST260</p>
-<p>Your project will be a working GitHub pages site that presents your interpretation of features of public health datasets.</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">instructions</a> to set up the infrastructure for your project and to learn about available datasets</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/stubs.html" class="external-link">project suggestion text</a> for some suggestions of how you might proceed with project work on selected datasets. More content will be added to this page in the near future.</p>
+<p>How can incomplete health records change an estimate? This BST 260 project uses two classroom datasets to examine what happens when respondents do not report income and when outbreak reports lack hospitalization follow-up.</p>
+<p>The site’s <strong>Project</strong> menu contains three articles.</p>
+<ul>
+<li>
+<strong>Project proposal</strong> defines the questions, populations, and analysis choices.</li>
+<li>
+<strong>NHANES Option 3</strong> examines how missing family income affects the estimated association between income and systolic blood pressure. It compares complete-case analysis with multiple imputation and sensitivity analyses.</li>
+<li>
+<strong>CDC waterborne outbreaks</strong> compares the completeness of hospitalization reporting across water exposures and estimates how much unknown outcomes could change the resulting proportions.</li>
+</ul>
+<p>In NHANES, handling missing income changed the point estimate little, while the multiple-imputation interval included zero. In the outbreak reports, 28.8% of primary cases lacked documented hospitalization status. Allowing those outcomes to vary made several exposure comparisons uncertain.</p>
+<div class="section level2">
+<h2 id="reproduce-the-site">Reproduce the site<a class="anchor" aria-label="anchor" href="#reproduce-the-site"></a>
+</h2>
+<p>Use R 4.5 or later with Quarto on <code>PATH</code>. Install <code>ggplot2</code>, <code>knitr</code>, <code>mice</code>, <code>NHANES</code>, <code>pkgdown</code>, <code>quarto</code>, <code>rmarkdown</code>, and <code>survey</code>. Run <code>R CMD INSTALL .</code> in a terminal from the package root, then run <code>pkgdown::build_site(install = FALSE, new_process = FALSE)</code> in R. The site is written to <code>docs/</code>.</p>
+<p>The NHANES analysis uses the 2011–2012 cycle of <code><a href="https://rdrr.io/pkg/NHANES/man/NHANES.html" class="external-link">NHANES::NHANESraw</a></code>. The waterborne analysis uses the <code>waterborne</code> snapshot bundled with the BST 260 template. Both analyses run without downloading observations after the packages are installed. <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">Course instructions</a></p>
+<p>AI assistance was used to develop the analysis code, draft and revise the text, and verify reproducibility.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>

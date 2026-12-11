@@ -1,4 +1,14 @@
 url: https://crepusidiem.github.io/finalproject
 template:
   bootstrap: 5
-
+articles:
+  - title: Missing data in public health
+    navbar: Project
+    contents:
+      - proposal
+      - nhanes-missingness
+      - waterborne-outbreaks
+  - title: Course materials
+    contents:
+      - instructions
+      - stubs
