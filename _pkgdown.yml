@@ -1,4 +1,15 @@
 url: https://crepusidiem.github.io/finalproject
 template:
   bootstrap: 5
+articles:
+  - title: Parkinson's disease project
+    navbar: Project
+    contents:
+      - proposal
+      - telemonitoring
+      - istanbul
+  - title: Course materials
+    contents:
+      - instructions
+      - stubs
 

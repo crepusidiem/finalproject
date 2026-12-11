@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>project code and narrative • finalproject</title>
+<title>Voice Jitter and Parkinson's Disease Severity • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="project code and narrative">
-<meta name="description" content="provide text on what your project emphasizes and accomplishes in three or more complete sentences.">
-<meta property="og:description" content="provide text on what your project emphasizes and accomplishes in three or more complete sentences.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Voice Jitter and Parkinson's Disease Severity">
+<meta name="description" content="Provides reproducible analyses of two public voice datasets from people with Parkinson's disease. Defines participant-level measures of vocal jitter and clinical severity. Documents data provenance and compares the evidence available from home recordings and a clinic-based study.">
+<meta property="og:description" content="Provides reproducible analyses of two public voice datasets from people with Parkinson's disease. Defines participant-level measures of vocal jitter and clinical severity. Documents data provenance and compares the evidence available from home recordings and a clinic-based study.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,8 +35,13 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Project</h6></li>
+    <li><a class="dropdown-item" href="articles/proposal.html">Project proposal: Voice jitter and Parkinson’s disease severity</a></li>
+    <li><a class="dropdown-item" href="articles/telemonitoring.html">Voice jitter and severity in the Oxford telemonitoring study</a></li>
+    <li><a class="dropdown-item" href="articles/istanbul.html">Voice jitter and clinician-assessed severity in the Istanbul speech study</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="articles/index.html">More articles...</a></li>
   </ul>
 </li>
       </ul>
@@ -55,10 +60,24 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>Instructions and template for projects for 2026 HSPH BST260</p>
-<p>Your project will be a working GitHub pages site that presents your interpretation of features of public health datasets.</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">instructions</a> to set up the infrastructure for your project and to learn about available datasets</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/stubs.html" class="external-link">project suggestion text</a> for some suggestions of how you might proceed with project work on selected datasets. More content will be added to this page in the near future.</p>
+<p>This BST 260 project asks whether greater vocal jitter during a sustained /a/ is associated with higher Parkinson’s disease severity scores. Jitter measures cycle-to-cycle variation in the period of vocal-fold vibration. Severity is assessed using the Unified Parkinson’s Disease Rating Scale (UPDRS).</p>
+<p>The site’s <strong>Project</strong> menu contains three articles.</p>
+<ul>
+<li>
+<strong>Project proposal</strong> defines the research question, population, measurements, and adjustment plan.</li>
+<li>
+<strong>Oxford telemonitoring analysis</strong> summarizes the first month of home recordings and estimates the age- and sex-adjusted association with interpolated total UPDRS.</li>
+<li>
+<strong>Istanbul clinic speech analysis</strong> examines the association in a second cohort with a physician-assessed UPDRS score and one sustained /a/ per participant.</li>
+</ul>
+<p>The estimated association was positive in both cohorts, and both confidence intervals included zero. The public datasets are proposed for instructor approval under the <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">BST 260 project instructions</a>.</p>
+<div class="section level2">
+<h2 id="reproduce-the-site">Reproduce the site<a class="anchor" aria-label="anchor" href="#reproduce-the-site"></a>
+</h2>
+<p>From the package root, use R 4.5 or later with Quarto on <code>PATH</code>. Install <code>pkgdown</code>, <code>quarto</code>, <code>knitr</code>, <code>rmarkdown</code>, and <code>ggplot2</code>. Run <code>R CMD INSTALL .</code> to make the current package available to Quarto’s R session. Then run <code>pkgdown::build_site(install = FALSE, new_process = FALSE)</code> in R to write the site to <code>docs/</code>.</p>
+<p>The analyses use bundled copies of the public inputs and can run without downloading observations. The two study vignettes give the original dataset and report citations, and <code>inst/extdata/README.md</code> records the individual file sources and checksums.</p>
+<p>This project used AI assistance for drafting, code, and reproducibility checks.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>

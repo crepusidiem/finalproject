@@ -1,5 +1,5 @@
 Package: finalproject
-Title: project code and narrative
+Title: Voice Jitter and Parkinson's Disease Severity
 Version: 0.0.3
 Authors@R:
     person(given = "Wenyao",
@@ -7,10 +7,12 @@ Authors@R:
            role = c("aut", "cre"),
            email = "wenyao_yu@hsph.harvard.edu",
            comment = c(ORCID = "0009-0001-8970-3997"))
-Description: provide text on what your project emphasizes and 
-	accomplishes in three or more complete sentences.
+Description: Provides reproducible analyses of two public voice datasets from
+    people with Parkinson's disease. Defines participant-level measures of
+    vocal jitter and clinical severity. Documents data provenance and compares
+    the evidence available from home recordings and a clinic-based study.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests: ggplot2, knitr, pkgdown, quarto, rmarkdown, testthat
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
