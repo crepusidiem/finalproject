@@ -6,16 +6,18 @@ Among reported waterborne outbreaks, how do hospitalization proportions
 vary across water exposures, and how much could missing hospitalization
 status change those proportions?
 
-We use `waterborne` from the BST 260 template, a snapshot of the CDC’s
-National Outbreak Reporting System (NORS) dataset `5xkq-dg7x`. The
-original API response is stored as a list with one element per outbreak
-report. CDC describes the fields as earliest reported illness onset year
-and month, primary mode of transmission, estimated total primary cases
-(`illnesses`), hospitalized primary cases, and the number of primary
-cases with information on hospitalization. We retain outbreaks with
-`primary_mode == "Water"` and onset during 2009–2023. NORS expanded
-reporting in 2009, and 2023 is the last onset year in this snapshot.
-[Course data
+We use `data/waterborne.rda` from the BST 260 template, a fixed snapshot
+of the CDC’s National Outbreak Reporting System (NORS) dataset
+`5xkq-dg7x`. The bundled API response stores one list element per
+outbreak report. CDC’s catalog lists December 20, 2024 as the data
+update date. The analysis uses the bundled file so later changes to the
+public API do not alter the results. CDC defines the fields as earliest
+reported illness onset year and month, primary mode of transmission,
+estimated total primary cases (`illnesses`), hospitalized primary cases,
+and the number of primary cases with information on hospitalization. We
+retain outbreaks with `primary_mode == "Water"` and onset during
+2009–2023. NORS expanded reporting in 2009, and 2023 is the last onset
+year in this snapshot. [Course data
 documentation](https://vjcitn.github.io/bst260project-template/reference/waterborne.html)
 · [CDC NORS data
 dictionary](https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data)
@@ -179,6 +181,39 @@ ggplot(annual, aes(Year, Coverage)) +
 hospitalization status across all water exposures, 2009 through
 2023.](waterborne-outbreaks_files/figure-html/unnamed-chunk-4-1.png)
 
+## Sensitivity to the largest outbreaks
+
+The exposure estimates weight every reported case equally. To see
+whether a single large report drives a comparison, we recalculate each
+group after omitting its largest outbreak. If several reports have the
+same number of cases, we omit the first one in the source file.
+
+``` r
+
+groups <- split(reports, reports$exposure)
+without_largest <- report_summary(lapply(groups, function(group) {
+  group[-which.max(group$illnesses), ]
+}))
+largest <- vapply(groups, function(group) max(group$illnesses), integer(1L))
+outbreak_check <- data.frame(
+  `Largest outbreak (cases)` = largest,
+  `Share of cases in that outbreak` = percent(largest / by_exposure$Cases),
+  `Known-status proportion, all outbreaks` = percent(by_exposure$Observed),
+  `Known-status proportion, excluding largest` = percent(without_largest$Observed),
+  check.names = FALSE
+)
+knitr::kable(outbreak_check, row.names = TRUE, caption = "Influence of the largest report in each exposure group")
+```
+
+|  | Largest outbreak (cases) | Share of cases in that outbreak | Known-status proportion, all outbreaks | Known-status proportion, excluding largest |
+|:---|---:|:---|:---|:---|
+| Drinking water | 693 | 13.2% | 31.4% | 37.7% |
+| Treated recreational | 638 | 7.5% | 10.3% | 10.3% |
+| Untreated recreational | 1341 | 23.3% | 3.5% | 3.5% |
+| Other, undetermined, or multiple | 121 | 5.1% | 46.8% | 49.7% |
+
+Influence of the largest report in each exposure group
+
 ## Interpretation
 
 Hospitalization status was known for 71.2% of reported primary cases in
@@ -189,8 +224,14 @@ give a range from 13.6% to 42.4%.
 Untreated recreational water had the lowest known-status hospitalization
 proportion of the three named exposures, at 3.5%. It also had the lowest
 reporting coverage. Its bounds overlap those for drinking water and
-treated recreational water, so the ordering of these groups depends on
-how unknown hospitalization outcomes are assigned.
+treated recreational water, so the available data leave the ordering of
+these groups uncertain.
+
+Omitting the largest drinking-water outbreak raised the known-status
+proportion from 31.4% to 37.7%. The recreational estimates changed
+little. The drinking-water estimate was more sensitive to individual
+large reports in this check. The uncertainty from unknown
+hospitalization status remains in all groups.
 
 Outbreak reporting is voluntary. Case mix, outbreak size, investigation
 practices, and whether hospitalized patients are more likely to be

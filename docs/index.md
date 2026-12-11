@@ -5,17 +5,20 @@ project uses two classroom datasets to examine what happens when
 respondents do not report income and when outbreak reports lack
 hospitalization follow-up.
 
-The site’s **Project** menu contains three articles.
+Start with the proposal for the two research questions, or go straight
+to the results.
 
-- **Project proposal** defines the questions, populations, and analysis
-  choices.
-- **NHANES Option 3** examines how missing family income affects the
-  estimated association between income and systolic blood pressure. It
-  compares complete-case analysis with multiple imputation and
-  sensitivity analyses.
-- **CDC waterborne outbreaks** compares the completeness of
-  hospitalization reporting across water exposures and estimates how
-  much unknown outcomes could change the resulting proportions.
+- The proposal defines the populations, outcomes, and analysis choices.
+  [Project
+  proposal](https://crepusidiem.github.io/finalproject/articles/proposal.html)
+- The survey analysis compares complete-case analysis, multiple
+  imputation, and sensitivity analyses for missing family income.
+  [NHANES Option
+  3](https://crepusidiem.github.io/finalproject/articles/nhanes-missingness.html)
+- The outbreak analysis compares hospitalization reporting across water
+  exposures and shows how unknown outcomes could change the proportions.
+  [CDC waterborne
+  outbreaks](https://crepusidiem.github.io/finalproject/articles/waterborne-outbreaks.html)
 
 In NHANES, handling missing income changed the point estimate little,
 while the multiple-imputation interval included zero. In the outbreak

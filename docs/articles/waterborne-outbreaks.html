@@ -76,7 +76,7 @@
     <section class="level2"><h2 id="question-and-source">Question and source<a class="anchor" aria-label="anchor" href="#question-and-source"></a>
 </h2>
 <p>Among reported waterborne outbreaks, how do hospitalization proportions vary across water exposures, and how much could missing hospitalization status change those proportions?</p>
-<p>We use <code>waterborne</code> from the BST 260 template, a snapshot of the CDC’s National Outbreak Reporting System (NORS) dataset <code>5xkq-dg7x</code>. The original API response is stored as a list with one element per outbreak report. CDC describes the fields as earliest reported illness onset year and month, primary mode of transmission, estimated total primary cases (<code>illnesses</code>), hospitalized primary cases, and the number of primary cases with information on hospitalization. We retain outbreaks with <code>primary_mode == "Water"</code> and onset during 2009–2023. NORS expanded reporting in 2009, and 2023 is the last onset year in this snapshot. <a href="https://vjcitn.github.io/bst260project-template/reference/waterborne.html" class="external-link">Course data documentation</a> · <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC NORS data dictionary</a> · <a href="https://www.cdc.gov/nors/data/index.html" class="external-link">CDC reporting and limitations</a></p>
+<p>We use <code>data/waterborne.rda</code> from the BST 260 template, a fixed snapshot of the CDC’s National Outbreak Reporting System (NORS) dataset <code>5xkq-dg7x</code>. The bundled API response stores one list element per outbreak report. CDC’s catalog lists December 20, 2024 as the data update date. The analysis uses the bundled file so later changes to the public API do not alter the results. CDC defines the fields as earliest reported illness onset year and month, primary mode of transmission, estimated total primary cases (<code>illnesses</code>), hospitalized primary cases, and the number of primary cases with information on hospitalization. We retain outbreaks with <code>primary_mode == "Water"</code> and onset during 2009–2023. NORS expanded reporting in 2009, and 2023 is the last onset year in this snapshot. <a href="https://vjcitn.github.io/bst260project-template/reference/waterborne.html" class="external-link">Course data documentation</a> · <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC NORS data dictionary</a> · <a href="https://www.cdc.gov/nors/data/index.html" class="external-link">CDC reporting and limitations</a></p>
 </section><section class="level2"><h2 id="prepare-the-outbreak-reports">Prepare the outbreak reports<a class="anchor" aria-label="anchor" href="#prepare-the-outbreak-reports"></a>
 </h2>
 <p>We distinguish drinking water, treated recreational water, and untreated recreational water. Reports classified as other or environmental, undetermined, or multiple exposures form a separate group. Each outbreak appears once. For the few reports with a recorded hospitalization count and a missing follow-up denominator, the reported hospitalized cases supply a minimum number of cases with known status. Missing hospitalization counts can contribute zero documented hospitalizations when the known-status count is zero or missing. Their unobserved statuses remain unknown. We exclude reports with conflicting counts or an unusable total from hospitalization summaries and show the number excluded.</p>
@@ -301,10 +301,79 @@
 </div>
 </div>
 </div>
+</section><section class="level2"><h2 id="sensitivity-to-the-largest-outbreaks">Sensitivity to the largest outbreaks<a class="anchor" aria-label="anchor" href="#sensitivity-to-the-largest-outbreaks"></a>
+</h2>
+<p>The exposure estimates weight every reported case equally. To see whether a single large report drives a comparison, we recalculate each group after omitting its largest outbreak. If several reports have the same number of cases, we omit the first one in the source file.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">groups</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">reports</span>, <span class="va">reports</span><span class="op">$</span><span class="va">exposure</span><span class="op">)</span></span>
+<span><span class="va">without_largest</span> <span class="op">&lt;-</span> <span class="fu">report_summary</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">groups</span>, <span class="kw">function</span><span class="op">(</span><span class="va">group</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">group</span><span class="op">[</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">group</span><span class="op">$</span><span class="va">illnesses</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">largest</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">groups</span>, <span class="kw">function</span><span class="op">(</span><span class="va">group</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">group</span><span class="op">$</span><span class="va">illnesses</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">outbreak_check</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  `Largest outbreak (cases)` <span class="op">=</span> <span class="va">largest</span>,</span>
+<span>  `Share of cases in that outbreak` <span class="op">=</span> <span class="fu">percent</span><span class="op">(</span><span class="va">largest</span> <span class="op">/</span> <span class="va">by_exposure</span><span class="op">$</span><span class="va">Cases</span><span class="op">)</span>,</span>
+<span>  `Known-status proportion, all outbreaks` <span class="op">=</span> <span class="fu">percent</span><span class="op">(</span><span class="va">by_exposure</span><span class="op">$</span><span class="va">Observed</span><span class="op">)</span>,</span>
+<span>  `Known-status proportion, excluding largest` <span class="op">=</span> <span class="fu">percent</span><span class="op">(</span><span class="va">without_largest</span><span class="op">$</span><span class="va">Observed</span><span class="op">)</span>,</span>
+<span>  check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">outbreak_check</span>, row.names <span class="op">=</span> <span class="cn">TRUE</span>, caption <span class="op">=</span> <span class="st">"Influence of the largest report in each exposure group"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<table class="table caption-top">
+<caption>Influence of the largest report in each exposure group</caption>
+<colgroup>
+<col style="width: 19%">
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Largest outbreak (cases)</th>
+<th style="text-align: left;">Share of cases in that outbreak</th>
+<th style="text-align: left;">Known-status proportion, all outbreaks</th>
+<th style="text-align: left;">Known-status proportion, excluding largest</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Drinking water</td>
+<td style="text-align: right;">693</td>
+<td style="text-align: left;">13.2%</td>
+<td style="text-align: left;">31.4%</td>
+<td style="text-align: left;">37.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treated recreational</td>
+<td style="text-align: right;">638</td>
+<td style="text-align: left;">7.5%</td>
+<td style="text-align: left;">10.3%</td>
+<td style="text-align: left;">10.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Untreated recreational</td>
+<td style="text-align: right;">1341</td>
+<td style="text-align: left;">23.3%</td>
+<td style="text-align: left;">3.5%</td>
+<td style="text-align: left;">3.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other, undetermined, or multiple</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: left;">5.1%</td>
+<td style="text-align: left;">46.8%</td>
+<td style="text-align: left;">49.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section><section class="level2"><h2 id="interpretation">Interpretation<a class="anchor" aria-label="anchor" href="#interpretation"></a>
 </h2>
 <p>Hospitalization status was known for 71.2% of reported primary cases in the usable reports. Among cases with known status, 19.1% were hospitalized. Across all cases in these reports, the extreme assignments give a range from 13.6% to 42.4%.</p>
-<p>Untreated recreational water had the lowest known-status hospitalization proportion of the three named exposures, at 3.5%. It also had the lowest reporting coverage. Its bounds overlap those for drinking water and treated recreational water, so the ordering of these groups depends on how unknown hospitalization outcomes are assigned.</p>
+<p>Untreated recreational water had the lowest known-status hospitalization proportion of the three named exposures, at 3.5%. It also had the lowest reporting coverage. Its bounds overlap those for drinking water and treated recreational water, so the available data leave the ordering of these groups uncertain.</p>
+<p>Omitting the largest drinking-water outbreak raised the known-status proportion from 31.4% to 37.7%. The recreational estimates changed little. The drinking-water estimate was more sensitive to individual large reports in this check. The uncertainty from unknown hospitalization status remains in all groups.</p>
 <p>Outbreak reporting is voluntary. Case mix, outbreak size, investigation practices, and whether hospitalized patients are more likely to be documented can all differ by exposure. Large outbreaks contribute more cases to a case-level percentage. These estimates describe reported outbreak-associated primary cases and leave unobserved outbreaks, sporadic illnesses, and the population exposed to each water source outside the study. <a href="https://www.cdc.gov/nors/data/index.html" class="external-link">CDC NORS limitations</a></p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
