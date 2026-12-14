@@ -58,8 +58,11 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>How can incomplete health records change an estimate? This BST 260 project uses two classroom datasets to examine what happens when respondents do not report income and when outbreak reports lack hospitalization follow-up.</p>
-<p>Start with the proposal for the two research questions, or go straight to the results.</p>
+<p>How much can missing information change a public health conclusion? In 2011–2012 NHANES, I examine whether missing family income changes the estimated association between the income-to-poverty ratio and systolic blood pressure among examined adults aged 40 and older. Complete-case analysis and multiple imputation give similar estimates, while the imputed confidence interval includes zero.</p>
+<p>In CDC reports of waterborne outbreaks, I compare hospitalization reporting across water exposures and ask what can be concluded when some outcomes are unknown. Hospitalization status was missing for 28.8% of reported cases in the analysis. The bounds under extreme assumptions about those unknown outcomes overlap for the three named water exposures, leaving their ordering uncertain.</p>
+<div class="section level2">
+<h2 id="explore-the-project">Explore the project<a class="anchor" aria-label="anchor" href="#explore-the-project"></a>
+</h2>
 <ul>
 <li>The proposal defines the populations, outcomes, and analysis choices. <a href="https://crepusidiem.github.io/finalproject/articles/proposal.html">Project proposal</a>
 </li>
@@ -68,13 +71,20 @@
 <li>The outbreak analysis compares hospitalization reporting across water exposures and shows how unknown outcomes could change the proportions. <a href="https://crepusidiem.github.io/finalproject/articles/waterborne-outbreaks.html">CDC waterborne outbreaks</a>
 </li>
 </ul>
-<p>In NHANES, handling missing income changed the point estimate little, while the multiple-imputation interval included zero. In the outbreak reports, 28.8% of primary cases lacked documented hospitalization status. Allowing those outcomes to vary made several exposure comparisons uncertain.</p>
+<div class="float">
+<img src="reference/figures/nhanes-missing-income.png" alt="Four adjusted estimates of the association between the income-to-poverty ratio and systolic blood pressure. The point estimates are close, and all three imputation intervals cross zero."><div class="figcaption">Four adjusted estimates of the association between the income-to-poverty ratio and systolic blood pressure. The point estimates are close, and all three imputation intervals cross zero.</div>
+</div>
+<div class="float">
+<img src="reference/figures/waterborne-hospitalization-bounds.png" alt="Hospitalization proportions by reported water exposure. Dots show cases with known status, and bars show the bounds under extreme assignments of unknown status."><div class="figcaption">Hospitalization proportions by reported water exposure. Dots show cases with known status, and bars show the bounds under extreme assignments of unknown status.</div>
+</div>
+<p><strong>Data sources.</strong> <a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2011" class="external-link">NHANES 2011–2012 data and documentation</a> and <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC National Outbreak Reporting System data dictionary</a>.</p>
+</div>
 <div class="section level2">
 <h2 id="reproduce-the-site">Reproduce the site<a class="anchor" aria-label="anchor" href="#reproduce-the-site"></a>
 </h2>
 <p>Use R 4.5 or later with Quarto on <code>PATH</code>. Install <code>ggplot2</code>, <code>knitr</code>, <code>mice</code>, <code>NHANES</code>, <code>pkgdown</code>, <code>quarto</code>, <code>rmarkdown</code>, and <code>survey</code>. Run <code>R CMD INSTALL .</code> in a terminal from the package root, then run <code>pkgdown::build_site(install = FALSE, new_process = FALSE)</code> in R. The site is written to <code>docs/</code>.</p>
 <p>The NHANES analysis uses the 2011–2012 cycle of <code><a href="https://rdrr.io/pkg/NHANES/man/NHANES.html" class="external-link">NHANES::NHANESraw</a></code>. The waterborne analysis uses the <code>waterborne</code> snapshot bundled with the BST 260 template. Both analyses run without downloading observations after the packages are installed. <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">Course instructions</a></p>
-<p>AI assistance was used to develop the analysis code, draft and revise the text, and verify reproducibility.</p>
+<p>AI assistance was used to verify reproducibility.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

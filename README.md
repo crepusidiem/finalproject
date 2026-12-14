@@ -1,14 +1,20 @@
 # finalproject
 
-How can incomplete health records change an estimate? This BST 260 project uses two classroom datasets to examine what happens when respondents do not report income and when outbreak reports lack hospitalization follow-up.
+How much can missing information change a public health conclusion? In 2011–2012 NHANES, I examine whether missing family income changes the estimated association between the income-to-poverty ratio and systolic blood pressure among examined adults aged 40 and older. Complete-case analysis and multiple imputation give similar estimates, while the imputed confidence interval includes zero.
 
-Start with the proposal for the two research questions, or go straight to the results.
+In CDC reports of waterborne outbreaks, I compare hospitalization reporting across water exposures and ask what can be concluded when some outcomes are unknown. Hospitalization status was missing for 28.8% of reported cases in the analysis. The bounds under extreme assumptions about those unknown outcomes overlap for the three named water exposures, leaving their ordering uncertain.
+
+## Explore the project
 
 - The proposal defines the populations, outcomes, and analysis choices. [Project proposal](https://crepusidiem.github.io/finalproject/articles/proposal.html)
 - The survey analysis compares complete-case analysis, multiple imputation, and sensitivity analyses for missing family income. [NHANES Option 3](https://crepusidiem.github.io/finalproject/articles/nhanes-missingness.html)
 - The outbreak analysis compares hospitalization reporting across water exposures and shows how unknown outcomes could change the proportions. [CDC waterborne outbreaks](https://crepusidiem.github.io/finalproject/articles/waterborne-outbreaks.html)
 
-In NHANES, handling missing income changed the point estimate little, while the multiple-imputation interval included zero. In the outbreak reports, 28.8% of primary cases lacked documented hospitalization status. Allowing those outcomes to vary made several exposure comparisons uncertain.
+![Four adjusted estimates of the association between the income-to-poverty ratio and systolic blood pressure. The point estimates are close, and all three imputation intervals cross zero.](man/figures/nhanes-missing-income.png)
+
+![Hospitalization proportions by reported water exposure. Dots show cases with known status, and bars show the bounds under extreme assignments of unknown status.](man/figures/waterborne-hospitalization-bounds.png)
+
+**Data sources.** [NHANES 2011–2012 data and documentation](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2011) and [CDC National Outbreak Reporting System data dictionary](https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data).
 
 ## Reproduce the site
 
