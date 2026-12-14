@@ -20,6 +20,6 @@ In CDC reports of waterborne outbreaks, I compare hospitalization reporting acro
 
 Use R 4.5 or later with Quarto on `PATH`. Install `ggplot2`, `knitr`, `mice`, `NHANES`, `pkgdown`, `quarto`, `rmarkdown`, and `survey`. Run `R CMD INSTALL .` in a terminal from the package root, then run `pkgdown::build_site(install = FALSE, new_process = FALSE)` in R. The site is written to `docs/`.
 
-The NHANES analysis uses the 2011–2012 cycle of `NHANES::NHANESraw`. The waterborne analysis uses the `waterborne` snapshot bundled with the BST 260 template. Both analyses run without downloading observations after the packages are installed. [Course instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
+The NHANES analysis uses the 2011–2012 cycle of `NHANES::NHANESraw`. The waterborne analysis uses the `waterborne` snapshot bundled with the BST 260 template.
 
 AI assistance was used to verify reproducibility.
