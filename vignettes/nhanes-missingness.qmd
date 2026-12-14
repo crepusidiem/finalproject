@@ -18,7 +18,7 @@ The exposure is the ratio of family income to the poverty threshold (`Poverty`).
 The comparison focuses on missing income in a fixed domain with measured blood pressure and observed adjustment variables. Survey weights, strata, and primary sampling units are used in descriptive estimates and regressions.
 
 ```{r}
-library(ggplot2)
+suppressWarnings(library(ggplot2))
 
 cycle <- subset(NHANES::NHANESraw, SurveyYr == "2011_12")
 exam <- subset(cycle, is.finite(WTMEC2YR) & WTMEC2YR > 0)

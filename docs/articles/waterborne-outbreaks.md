@@ -41,12 +41,7 @@ excluded.
 ``` r
 
 library(finalproject)
-library(ggplot2)
-```
-
-    Warning: package 'ggplot2' was built under R version 4.5.3
-
-``` r
+suppressWarnings(library(ggplot2))
 
 data(waterborne, package = "finalproject")
 events <- tidy_water_outbreaks(waterborne)

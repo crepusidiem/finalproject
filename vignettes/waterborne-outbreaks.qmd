@@ -19,7 +19,7 @@ We distinguish drinking water, treated recreational water, and untreated recreat
 
 ```{r}
 library(finalproject)
-library(ggplot2)
+suppressWarnings(library(ggplot2))
 
 data(waterborne, package = "finalproject")
 events <- tidy_water_outbreaks(waterborne)
