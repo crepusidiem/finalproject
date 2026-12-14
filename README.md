@@ -16,4 +16,4 @@ Use R 4.5 or later with Quarto on `PATH`. Install `ggplot2`, `knitr`, `mice`, `N
 
 The NHANES analysis uses the 2011–2012 cycle of `NHANES::NHANESraw`. The waterborne analysis uses the `waterborne` snapshot bundled with the BST 260 template. Both analyses run without downloading observations after the packages are installed. [Course instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
 
-AI assistance was used to develop the analysis code, draft and revise the text, and verify reproducibility.
+AI assistance was used to verify reproducibility.
