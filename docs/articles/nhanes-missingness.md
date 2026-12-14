@@ -241,6 +241,8 @@ Hg. The four point estimates are close. After imputation, all three
 intervals include zero, so the data leave the direction of this modest
 association uncertain under the imputation assumptions considered.
 
+### Limitations
+
 The analysis concerns examined adults with an observed outcome and
 adjustment variables. It leaves out adults missing those fields and
 cannot assess selection related to their absence. A cross-sectional

@@ -149,4 +149,6 @@ Untreated recreational water had the lowest known-status hospitalization proport
 
 Omitting the largest drinking-water outbreak raised the known-status proportion from `r percent(by_exposure["Drinking water", "Observed"])` to `r percent(without_largest["Drinking water", "Observed"])`. The recreational estimates changed little. The drinking-water estimate was more sensitive to individual large reports in this check. The uncertainty from unknown hospitalization status remains in all groups.
 
+### Limitations
+
 Outbreak reporting is voluntary. Case mix, outbreak size, investigation practices, and whether hospitalized patients are more likely to be documented can all differ by exposure. Large outbreaks contribute more cases to a case-level percentage. These estimates describe reported outbreak-associated primary cases and leave unobserved outbreaks, sporadic illnesses, and the population exposed to each water source outside the study. [CDC NORS limitations](https://www.cdc.gov/nors/data/index.html)

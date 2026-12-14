@@ -146,4 +146,6 @@ ggplot(results, aes(Estimate, Approach)) +
 
 The complete-case estimate was `r sprintf("%.2f", results$Estimate[1L])` mm Hg per one-unit higher income-to-poverty ratio. The multiple-imputation estimate was `r sprintf("%.2f", results$Estimate[2L])` mm Hg. The four point estimates are close. After imputation, all three intervals include zero, so the data leave the direction of this modest association uncertain under the imputation assumptions considered.
 
+### Limitations
+
 The analysis concerns examined adults with an observed outcome and adjustment variables. It leaves out adults missing those fields and cannot assess selection related to their absence. A cross-sectional association may also reflect treatment, chronic conditions, or other factors unavailable in the model. The released ratio’s top code limits comparisons at the high end of the income distribution.

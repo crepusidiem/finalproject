@@ -8,7 +8,18 @@ articles:
       - proposal
       - nhanes-missingness
       - waterborne-outbreaks
-  - title: Course materials
+reference:
+  - title: Project data and code
     contents:
-      - instructions
-      - stubs
+      - waterborne
+      - tidy_water_outbreaks
+  - title: internal
+    contents:
+      - cdcfiremort
+      - cdcmurd
+      - gunleg
+search:
+  exclude:
+    - reference/cdcfiremort.html
+    - reference/cdcmurd.html
+    - reference/gunleg.html

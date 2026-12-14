@@ -233,6 +233,8 @@ little. The drinking-water estimate was more sensitive to individual
 large reports in this check. The uncertainty from unknown
 hospitalization status remains in all groups.
 
+### Limitations
+
 Outbreak reporting is voluntary. Case mix, outbreak size, investigation
 practices, and whether hospitalized patients are more likely to be
 documented can all differ by exposure. Large outbreaks contribute more

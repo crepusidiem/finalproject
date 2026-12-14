@@ -1,4 +1,3 @@
 ^docs$
 ^_pkgdown\.yml$
-^vignettes/(instructions|stubs)\.qmd$
-^vignettes/showpages[12]\.jpg$
+^course-template$
